@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe Glow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Bangers&family=Orbitron:wght@400..900&family=Pacifico&family=Press+Start+2P&family=Saira+Stencil+One&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+        :root {
+    --primary-color: #00f3ff;
+    --secondary-color: #ff0055;
+    --bg-color: #000;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: none;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    font-family: "Orbitron", serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s ease;
+}
+
+.container {
+    padding: 20px;
+    max-width: 500px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+h1, h2 {
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--primary-color);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.screen {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.screen.active {
+    display: block;
+    opacity: 1;
+}
+
+.main-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+.main-button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border: 2px solid var(--primary-color);
+    background: transparent;
+    color: var(--primary-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.main-button:hover {
+    background: var(--primary-color);
+    color: var(--bg-color);
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px var(--primary-color);
+}
+
+.settings-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.setting-group label {
+    color: var(--primary-color);
+    font-size: 1.1em;
+}
+
+.audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.icon-button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+#volumeSlider {
+    flex-grow: 1;
+    accent-color: var(--primary-color);
+}
+
+select, button {
+    padding: 10px;
+    border-radius: 5px;
+    border: 2px solid var(--primary-color);
+    background: transparent;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+select {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.secondary-button {
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 16px;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    border: 2px solid var(--primary-color);
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.cell:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.cell.x::before {
+    content: "X";
+    color: var(--secondary-color);
+    text-shadow: 0 0 10px var(--secondary-color);
+}
+
+.cell.o::before {
+    content: "O";
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--primary-color);
+}
+
+.status {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 20px;
+    color: var(--primary-color);
+}
+
+.game-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Theme variations */
+.theme-neon-pink {
+    --primary-color: #ff00ff;
+    --secondary-color: #00ff00;
+    font-family: "Bangers", serif;
+}
+
+.theme-neon-green {
+    --primary-color: #00ff00;
+    --secondary-color: #ff00ff;
+    font-family: "Press Start 2P", serif;
+}
+
+.theme-anime {
+    --primary-color: #ff1717;
+    --secondary-color: #4169e1;
+    font-family: "Saira Stencil One", serif;
+    background-image: url('https://cdn.pixabay.com/photo/2024/06/01/01/33/anime-8801333_640.png');
+}
+
+.theme-nature {
+    --primary-color: #4CAF50;
+    --secondary-color: #8BC34A;
+    font-family: "Yeseva One", serif;
+    background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e');
+}
+
+.theme-dream {
+    --primary-color: #9C27B0;
+    --secondary-color: #E91E63;
+    font-family: "Pacifico", serif;
+    background-image: url('https://images.unsplash.com/photo-1534447677768-be436bb09401');
+}
+
+.theme-cosmic {
+    --primary-color: #1E88E5;
+    --secondary-color: #7C4DFF;
+    font-family: "Audiowide", serif;
+    background-image: url('https://images.stockcake.com/public/c/a/1/ca16576c-d64a-4fe5-a9a7-c90b0122a437_large/cosmic-dreams-unfold-stockcake.jpg');
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .cell {
+        font-size: 30px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="dashboard" class="screen active">
+            <h1>Gridlock Showdown</h1>
+            <div class="main-buttons">
+                <button id="playButton" class="main-button">Play Game</button>
+                <button id="settingsButton" class="main-button">Settings</button>
+            </div>
+        </div>
+
+        <div id="settings" class="screen">
+            <h2>Settings</h2>
+            <div class="settings-controls">
+                <div class="setting-group">
+                    <label>Difficulty</label>
+                    <select id="difficulty">
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <label>Theme</label>
+                    <select id="theme">
+                        <option value="neon-blue">Neon Blue</option>
+                        <option value="neon-pink">Neon Pink</option>
+                        <option value="neon-green">Neon Green</option>
+                        <option value="anime">Anime</option>
+                        <option value="nature">Nature</option>
+                        <option value="dream">Dream</option>
+                        <option value="cosmic">Cosmic</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label>Music</label>
+                    <div class="audio-controls">
+                        <button id="toggleMusic" class="icon-button">🔈</button>
+                      
+                        <input type="range" id="volumeSlider" min="0" max="100" value="50">
+                    </div>
+                </div>
+            </div>
+            <button id="backButton" class="secondary-button">Back to Menu</button>
+        </div>
+        
+        <div id="game" class="screen">
+            <div class="game-board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+            <div class="status">Press Play to Start</div>
+            <div class="game-controls">
+                <button id="startGame">Start Game</button>
+                <button id="resetGame">Reset Game</button>
+                <button id="exitGame" class="secondary-button">Exit to Menu</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
